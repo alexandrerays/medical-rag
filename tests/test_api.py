@@ -16,3 +16,9 @@ def test_unknown_route_returns_404():
     response = client.get("/unknown-route")
 
     assert response.status_code == 404
+
+
+def test_health_rejects_post_with_405():
+    response = client.post("/health")
+
+    assert response.status_code == 405
