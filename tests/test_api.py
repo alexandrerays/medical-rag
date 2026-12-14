@@ -22,3 +22,9 @@ def test_health_rejects_post_with_405():
     response = client.post("/health")
 
     assert response.status_code == 405
+
+
+def test_ask_without_question_returns_422():
+    response = client.post("/ask", json={})
+
+    assert response.status_code == 422
