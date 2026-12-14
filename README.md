@@ -44,6 +44,7 @@ medical-rag/
 │   ├── setup_db.sql       # Supabase table and index setup
 │   └── demo_queries.sh    # Example curl commands
 ├── tests/
+│   ├── test_api.py        # FastAPI route tests
 │   ├── test_safety.py     # Safety filter tests
 │   ├── test_chunking.py   # Chunker tests
 │   └── test_citations.py  # Citation logic tests
@@ -245,6 +246,7 @@ pytest tests/ -v
 ```
 
 Covers:
+- `test_api.py` — health endpoint, 404 for unknown routes, 405 for wrong HTTP methods, and 422 for `/ask` without a question
 - `test_safety.py` — medical advice detection and safe pass-through of regulatory questions
 - `test_chunking.py` — text splitting respects token limits and preserves content
 - `test_citations.py` — citation extraction, deduplication, and edge cases
