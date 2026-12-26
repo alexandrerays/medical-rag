@@ -66,9 +66,9 @@ def chunk_text(text: str, chunk_size: int = 800, chunk_overlap: int = 100) -> li
             else:
                 current_chunk = [overlap_text]
                 current_tokens = len(overlap_tokens)
-        else:
-            current_chunk.append(paragraph)
-            current_tokens += para_tokens
+
+        current_chunk.append(paragraph)
+        current_tokens += para_tokens
 
     if current_chunk:
         chunks.append("\n\n".join(current_chunk))

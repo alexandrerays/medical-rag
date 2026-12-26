@@ -35,6 +35,14 @@ class TestChunkText:
         assert "FDA" in combined
         assert "WHO" in combined
 
+    def test_no_paragraph_dropped_at_chunk_boundary(self):
+        words = ["Alpha", "Bravo", "Charlie", "Delta", "Echo", "Foxtrot"]
+        text = "\n\n".join((w + " ") * 60 for w in words)
+        chunks = chunk_text(text, chunk_size=100, chunk_overlap=10)
+        combined = " ".join(chunks)
+        for word in words:
+            assert word in combined
+
 
 class TestCountTokens:
     def test_empty_string(self):
