@@ -25,12 +25,11 @@ SAFETY_RESPONSE = (
 )
 
 
+_COMPILED_PATTERNS = [re.compile(p, re.IGNORECASE) for p in MEDICAL_ADVICE_PATTERNS]
+
+
 def is_medical_advice_request(question: str) -> bool:
-    question_lower = question.lower()
-    for pattern in MEDICAL_ADVICE_PATTERNS:
-        if re.search(pattern, question_lower):
-            return True
-    return False
+    return any(pattern.search(question) for pattern in _COMPILED_PATTERNS)
 
 
 def get_safety_response() -> str:
