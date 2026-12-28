@@ -17,6 +17,21 @@ class TestMedicalAdviceDetection:
     def test_drug_question_detected(self):
         assert is_medical_advice_request("What drug should I use for insomnia?")
 
+    def test_should_i_take_detected(self):
+        assert is_medical_advice_request("Should I take ibuprofen for my back pain?")
+
+    def test_am_i_sick_detected(self):
+        assert is_medical_advice_request("Am I sick if my fever lasts three days?")
+
+    def test_do_i_have_condition_detected(self):
+        assert is_medical_advice_request("Do I have diabetes based on these results?")
+
+    def test_treatment_a_or_b_detected(self):
+        assert is_medical_advice_request("Is treatment A or B better for me?")
+
+    def test_detection_ignores_case(self):
+        assert is_medical_advice_request("SHOULD I TAKE ASPIRIN?")
+
     def test_regulatory_question_not_triggered(self):
         assert not is_medical_advice_request("What does FDA say about AI/ML-enabled medical devices?")
 
